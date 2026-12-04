@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venue Inquiry Rescue · Bearly Technical</title>
+<meta name="description" content="A first-reply template set, an inquiry-to-tour checklist and a follow-up workflow for one event venue. $175, no account access needed.">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--blue:#2a5ca5;--gold:#f2b51a;--cream:#f4ecdf;--night:#0b1733;--ink:#1b2333}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream)}
+header{background:var(--night);color:var(--cream);padding:28px 20px}
+header a{color:var(--gold);text-decoration:none;font-weight:700}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.15;margin:.4em 0 .2em}
+h2{color:var(--blue);margin-top:1.8em}
+.price{display:inline-block;background:var(--gold);color:var(--night);font-weight:800;padding:4px 12px;border-radius:6px}
+main{padding:10px 20px 60px}
+.card{background:#fff;border:1px solid #e3d9c6;border-radius:10px;padding:18px 20px;margin:14px 0}
+.tabs button{font:inherit;border:2px solid var(--blue);background:#fff;color:var(--blue);padding:6px 14px;border-radius:6px;cursor:pointer;margin:0 6px 6px 0}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+pre{white-space:pre-wrap;background:#f8f5ef;border-left:4px solid var(--gold);padding:12px 14px;border-radius:4px;font:15px/1.5 ui-monospace,Consolas,monospace}
+.flag{display:inline-block;font-size:.8rem;background:#fde8b0;border-radius:4px;padding:1px 8px;margin:2px 4px 2px 0}
+.note{font-size:.9rem;color:#5b6273}
+footer{font-size:.85rem;color:#5b6273;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="index.html">Bearly Technical</a>
+  <h1>Venue Inquiry Rescue</h1>
+  <p>A ready-to-use reply kit for one venue: first replies, an inquiry-to-tour checklist and a simple follow-up routine. <span class="price">$175</span></p>
+</div></header>
+<main class="wrap">
+
+<h2>What you get</h2>
+<div class="card"><ul>
+  <li><b>First-reply template set</b>, written for your venue: wedding, smaller event, date taken, no date yet, over capacity, and "send me pricing."</li>
+  <li><b>Inquiry-to-tour (or callback) checklist</b>: the steps from the first message to a booked tour or call.</li>
+  <li><b>Follow-up workflow</b>: when to nudge, what to say, and when to close the inquiry politely.</li>
+  <li>Delivered as a Google Doc or PDF <b>within 3 business days</b> of payment. One round of revisions is included.</li>
+  <li><b>No account access needed.</b> You paste the templates into whatever you already use.</li>
+</ul>
+<p class="note">Want it installed later? The $175 counts toward a $350 setup that connects one inquiry source to one automatic follow-up rule.</p></div>
+
+<h2>See it work (example data, not a real venue)</h2>
+<p class="note">Both inquiries and the venue are made up. Watch how the reply handles a date, price or policy the venue hasn't confirmed: it asks, or says it will check. It doesn't guess.</p>
+<div class="tabs" role="group" aria-label="Example inquiry">
+  <button data-q="0" aria-pressed="true">Wedding inquiry</button>
+  <button data-q="1" aria-pressed="false">Smaller event inquiry</button>
+</div>
+<div class="card">
+  <p><b>Inquiry:</b> <span id="inq"></span></p>
+  <p id="flags"></p>
+  <p><b>Suggested first reply</b></p>
+  <pre id="reply"></pre>
+  <p><b>Checklist</b></p><ol id="check"></ol>
+  <p><b>Follow-up</b></p><ul id="fu"></ul>
+</div>
+
+<h2>Terms, plainly</h2>
+<div class="card"><ul>
+  <li>$175, paid by PayPal after we agree on the details by email. No subscription.</li>
+  <li>Changed your mind before delivery? Full $175 refund.</li>
+  <li>Not usable after delivery? Tell me what's wrong within 14 days. I'll revise it once, and if it still doesn't work for you, I'll refund the full $175. Your choice.</li>
+  <li>This is writing and process help. It doesn't promise more bookings.</li>
+</ul></div>
+
+<h2>Interested?</h2>
+<div class="card"><p>Call or text <b>(828) 740-0010</b>, or <a href="book.html">book a time</a>. Tell me who answers inquiries now and I'll show you the example set up for your venue.</p></div>
+</main>
+<footer>Bearly Technical · 301 W State St, Office 2, Black Mountain, NC 28711</footer>
+<script src="venue-rescue.js"></script>
+<script>
+const out = id => document.getElementById(id);
+function show(i){
+  const q = SAMPLE_INQUIRIES[i], r = buildReply(q, SAMPLE_VENUE);
+  out("inq").textContent = `${q.name}, ${q.type}, ${q.guests} guests, date: ${q.date || "not given"}. "${q.message}"`;
+  out("flags").innerHTML = r.flags.map(f => `<span class="flag">${f}</span>`).join("");
+  out("reply").textContent = r.reply;
+  out("check").innerHTML = r.checklist.map(c => `<li>${c}</li>`).join("");
+  out("fu").innerHTML = r.followups.map(f => `<li>Day ${f.day}: ${f.note}</li>`).join("");
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q == i));
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => show(+b.dataset.q));
+show(0);
+</script>
+</body>
+</html>
